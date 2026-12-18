@@ -10,36 +10,37 @@ while continuar.lower() == "s":
 
 
     operacao = input("Escolha uma operação: ")
-
-    if operacao == "1":
+    if operacao in ["1", "2", "3", "4"]:
         primeiro_numero = float(input("Digite o primeiro número: "))
         segundo_numero = float(input("Digite o segundo número: "))
-        adicao = primeiro_numero + segundo_numero
-        print(f"Resultado: {adicao}")
+        
+        if operacao == "1":
+            adicao = primeiro_numero + segundo_numero
+            print(f"Resultado: {adicao}")
     
-    elif operacao == "2":
-        primeiro_numero = float(input("Digite o primeiro número: "))
-        segundo_numero = float(input("Digite o segundo número: "))
-        subtracao = primeiro_numero - segundo_numero
-        print(f"Resultado: {subtracao}")
+        elif operacao == "2":
+            subtracao = primeiro_numero - segundo_numero
+            print(f"Resultado: {subtracao}")
 
-    elif operacao == "3":
-        primeiro_numero = float(input("Digite o primeiro número: "))
-        segundo_numero = float(input("Digite o segundo número: "))
-        multiplicacao = primeiro_numero * segundo_numero
-        print(f"Resultado: {multiplicacao}")
+        elif operacao == "3":
+            multiplicacao = primeiro_numero * segundo_numero
+            print(f"Resultado: {multiplicacao}")
 
-    elif operacao == "4":
-        primeiro_numero = float(input("Digite o primeiro número: "))
-        segundo_numero = float(input("Digite o segundo número: "))
-        if segundo_numero == 0:
-            print("Não é possível dividir por zero.")
-        else:
-            divisao = primeiro_numero / segundo_numero
-            print(f"Resultado: {divisao}")
+        elif operacao == "4":
+            if segundo_numero == 0:
+                print("Não é possível dividir por zero.")
+            else:
+                divisao = primeiro_numero / segundo_numero
+                print(f"Resultado: {divisao}")
     else:
         print("Operação inválida.")
 
     continuar = input("Deseja realizar outra operação? (s/n): ")
-    if continuar.lower() != "s": 
+    
+    while continuar.lower() not in ["s", "n"]:
+        print("Entrada inválida. Tente novamente.")
+        continuar = input("Deseja realizar outra operação? (s/n): ")
+
+    if continuar.lower() == "n": 
         print("Calculadora encerrada.")
+        
